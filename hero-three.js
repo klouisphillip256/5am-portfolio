@@ -43,16 +43,16 @@ async function initHero() {
 
   const globeGeometry = new THREE.SphereGeometry(1.42, 48, 32);
   const globeMaterial = new THREE.MeshStandardMaterial({
-    color: 0xe96539,
+    color: 0x99ca3c,
     metalness: 0.18,
     roughness: 0.42,
-    emissive: 0x4d160e,
+    emissive: 0x233b15,
     emissiveIntensity: 0.18
   });
   sculpture.add(new THREE.Mesh(globeGeometry, globeMaterial));
 
   const ringGeometry = new THREE.TorusGeometry(2.05, 0.013, 6, 120);
-  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xf2aa7d, transparent: true, opacity: 0.62 });
+  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xc9e899, transparent: true, opacity: 0.62 });
   const ringPositions = [
     [1.05, 0.22, -0.18],
     [1.28, -0.35, 0.5],
@@ -64,11 +64,11 @@ async function initHero() {
     sculpture.add(ring);
   });
 
-  scene.add(new THREE.AmbientLight(0xffb98b, 1.3));
-  const key = new THREE.PointLight(0xffc499, 55, 14);
+  scene.add(new THREE.AmbientLight(0xdff2ba, 1.3));
+  const key = new THREE.PointLight(0xeaffc7, 55, 14);
   key.position.set(-3, 3, 4);
   scene.add(key);
-  const edge = new THREE.DirectionalLight(0xff5c39, 2.5);
+  const edge = new THREE.DirectionalLight(0x99ca3c, 2.5);
   edge.position.set(3, -1, -2);
   scene.add(edge);
 
