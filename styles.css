@@ -69,3 +69,7 @@
 .cinematic-ready .work-text-only .project-meta p{margin-top:2rem}
 .cinematic-ready .work-text-only .project-meta>span{font-size:clamp(1.5rem,3vw,3rem);font-family:Manrope,Arial,sans-serif;color:var(--accent);font-weight:700}
 @media(max-width:650px){.work-text-only .project-meta h3{font-size:clamp(2.2rem,9vw,4rem)}}
+.hero-three,.hero-orbit{right:1%;top:7%;width:min(48vw,560px)}
+.hero-orbit{height:min(48vw,560px)}
+@media(max-width:900px){.hero-three,.hero-orbit{right:-9%;top:10%;width:50vw}.hero-orbit{height:50vw}}
+@media(max-width:650px){.hero-orbit{right:-35%;top:11%;width:90vw;height:90vw}}

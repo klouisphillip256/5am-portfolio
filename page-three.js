@@ -163,7 +163,7 @@ async function initPageScene() {
     const heroAnchor = document.querySelector('.hero-three').getBoundingClientRect();
     const heroPoint = pointFromRect(heroAnchor);
     heroOrb.position.set(heroPoint.x, heroPoint.y, 10);
-    heroOrb.scale.setScalar(heroAnchor.width * unitsPerPixel() / 4.5);
+    heroOrb.scale.setScalar(heroAnchor.width * unitsPerPixel() / 5.8);
     heroBaseY = heroPoint.y;
 
     const intro = document.querySelector('.intro').getBoundingClientRect();
