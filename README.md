@@ -1,6 +1,6 @@
 # 5AM Media Group portfolio
 
-A lightweight, single-page creative portfolio built with HTML, CSS, JavaScript, and a focused Three.js hero scene. The three projects are **illustrative concepts**, not client case studies.
+A lightweight, single-page creative portfolio built with HTML, CSS, JavaScript, and one Three.js scene for the visual layout. The work section uses selected project images and labels from the original 5AM Media Group website.
 
 ## Preview locally
 
@@ -13,6 +13,8 @@ Import this repository in Vercel. Choose **Other** as the framework preset, leav
 ## Before sharing publicly
 
 - Replace the provisional contact address in `index.html` with your real email.
-- Replace the illustrative projects and copy with approved work and brand content as needed.
+- Review project descriptions and copy against the final approved brand content.
 
-The hero loads a local, pinned copy of Three.js 0.187.0 only on larger screens when motion is allowed. Its license is in `vendor/three/LICENSE`. A CSS version remains visible if WebGL cannot load. The animation pauses when the hero is offscreen or the tab is hidden. The page respects reduced-motion settings and supports keyboard navigation.
+The desktop visual layer loads a local, pinned copy of Three.js 0.187.0. One canvas renders the section surfaces, 3D sculptures, service accents, and project photos. Text and links remain semantic HTML above it. The HTML/CSS layout remains available on small screens, when reduced motion is requested, or if WebGL cannot load. Animation pauses when the tab is hidden. The license is in `vendor/three/LICENSE`.
+
+The three work images are local WebP files in `assets/work/` and load lazily below the fold.
