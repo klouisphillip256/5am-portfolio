@@ -7,9 +7,7 @@ const smallScreen = window.matchMedia('(max-width: 700px)');
 
 if (stage && hero && work && !reducedMotion.matches && !smallScreen.matches &&
     'IntersectionObserver' in window && 'ResizeObserver' in window) {
-  const start = () => initPageScene();
-  if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1200 });
-  else window.setTimeout(start, 250);
+  window.setTimeout(initPageScene, 100);
 }
 
 async function initPageScene() {
@@ -30,7 +28,7 @@ async function initPageScene() {
     return;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.setClearColor(0x000000, 0);
+  renderer.setClearColor(0x101216, 1);
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -45,7 +43,8 @@ async function initPageScene() {
     ['.contact', 0x99ca3c], ['.footer', 0x101216]
   ].map(([selector, color]) => {
     const element = document.querySelector(selector);
-    const material = new THREE.MeshBasicMaterial({ color, depthTest: false, depthWrite: false });
+    const material = new THREE.MeshBasicMaterial({ color, transparent: true,
+      depthTest: false, depthWrite: false });
     const mesh = new THREE.Mesh(planeGeometry, material);
     mesh.renderOrder = -10;
     scene.add(mesh);
@@ -66,6 +65,7 @@ async function initPageScene() {
     const sphereGeometry = new THREE.SphereGeometry(1.42, 48, 32);
     const sphereMaterial = new THREE.MeshStandardMaterial({
       color, metalness: 0.18, roughness: 0.42,
+      transparent: true,
       emissive: color === 0x101216 ? 0x102013 : 0x233b15,
       emissiveIntensity: 0.18
     });
@@ -88,13 +88,15 @@ async function initPageScene() {
   const contactOrb = createOrb(0x101216, 0xd9dce1);
 
   const knotGeometry = new THREE.TorusKnotGeometry(1, 0.2, 96, 8, 2, 3);
-  const knotMaterial = new THREE.MeshStandardMaterial({ color: 0x99ca3c, wireframe: true });
+  const knotMaterial = new THREE.MeshStandardMaterial({ color: 0x99ca3c, wireframe: true,
+    transparent: true });
   const introKnot = new THREE.Mesh(knotGeometry, knotMaterial);
   scene.add(introKnot);
   resources.push(knotGeometry, knotMaterial);
 
   const iconGeometry = new THREE.IcosahedronGeometry(1, 0);
-  const iconMaterial = new THREE.MeshStandardMaterial({ color: 0x99ca3c, flatShading: true });
+  const iconMaterial = new THREE.MeshStandardMaterial({ color: 0x99ca3c,
+    flatShading: true, transparent: true });
   const icons = [...document.querySelectorAll('.service-icon')].map((element) => {
     const mesh = new THREE.Mesh(iconGeometry, iconMaterial);
     scene.add(mesh);
@@ -119,7 +121,8 @@ async function initPageScene() {
   let layoutDirty = true;
   let heroBaseY = 0;
   let contactBaseY = 0;
-  let heroScroll = 0;
+  let progress = 0;
+  let cinematic;
   let pointerX = 0;
   let pointerY = 0;
   const unitsPerPixel = () => 2 * cameraDistance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / window.innerHeight;
@@ -150,7 +153,10 @@ async function initPageScene() {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight, false);
     surfaces.forEach(({ element, mesh }) => {
-      if (element) positionPlane(mesh, element.getBoundingClientRect());
+      if (element) {
+        positionPlane(mesh, element.getBoundingClientRect());
+        if (element.matches('main > section')) mesh.scale.multiplyScalar(1.12);
+      }
     });
 
     const heroAnchor = document.querySelector('.hero-three').getBoundingClientRect();
@@ -158,7 +164,6 @@ async function initPageScene() {
     heroOrb.position.set(heroPoint.x, heroPoint.y, 10);
     heroOrb.scale.setScalar(heroAnchor.width * unitsPerPixel() / 4.5);
     heroBaseY = heroPoint.y;
-    heroScroll = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
 
     const intro = document.querySelector('.intro').getBoundingClientRect();
     const introSize = Math.min(intro.width * 0.13, 160);
@@ -184,7 +189,7 @@ async function initPageScene() {
     images.forEach((item) => {
       const rect = item.image.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      positionPlane(item.mesh, rect, 1);
+      positionPlane(item.mesh, rect, item.mesh.position.z || 1);
       if (item.texture) cropTexture(item.texture, rect);
     });
     layoutDirty = false;
@@ -205,7 +210,7 @@ async function initPageScene() {
         item.mesh.visible = true;
         const rect = item.image.getBoundingClientRect();
         cropTexture(texture, rect);
-        item.material.opacity = item.card.classList.contains('visible') ? 1 : 0;
+        item.material.opacity = 0;
         item.frame.classList.add('webgl-image-ready');
         layoutDirty = true;
       });
@@ -238,12 +243,111 @@ async function initPageScene() {
   resizeObserver.observe(document.body);
   document.fonts?.ready.then(markDirty);
 
+  // Native scroll position is the single source of truth for DOM and WebGL.
+  const smooth = (start, end, value) => {
+    const t = Math.max(0, Math.min(1, (value - start) / (end - start)));
+    return t * t * (3 - 2 * t);
+  };
+  const beat = (index, value) =>
+    (index === 0 ? 1 : smooth(index - 0.22, index + 0.18, value)) *
+    (index === 7 ? 1 : 1 - smooth(index + 0.7, index + 1.12, value));
+  const setLayer = (element, alpha, offset = 28) => {
+    if (!element) return;
+    element.style.opacity = alpha.toFixed(3);
+    element.style.transform = `translate3d(0, ${(1 - alpha) * offset}px, 0)`;
+    element.style.pointerEvents = alpha > 0.55 ? '' : 'none';
+  };
+  function setupCinematic() {
+    const main = document.querySelector('main');
+    const route = [['top', 0], ['about', 1], ['work', 2], ['services', 6], ['contact', 7]];
+    const markers = route.map(([id, index]) => {
+      const section = document.getElementById(id);
+      section.removeAttribute('id');
+      const marker = document.createElement('span');
+      marker.id = id;
+      marker.className = 'cinematic-anchor';
+      marker.style.top = `${index * 100}svh`;
+      marker.setAttribute('aria-hidden', 'true');
+      main.appendChild(marker);
+      return { marker, section, id };
+    });
+    document.documentElement.classList.remove('motion-ready');
+    document.body.classList.add('cinematic-ready');
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    return () => {
+      document.body.classList.remove('cinematic-ready');
+      markers.forEach(({ marker, section, id }) => { marker.remove(); section.id = id; });
+      if (!reducedMotion.matches) document.documentElement.classList.add('motion-ready');
+      document.querySelectorAll('main section, .ticker, .project, .work-heading, .section-kicker, .intro-grid, .service-row, .hero-content, .hero-side').forEach((element) => {
+        element.style.removeProperty('opacity');
+        element.style.removeProperty('transform');
+        element.style.removeProperty('pointer-events');
+        element.style.removeProperty('visibility');
+      });
+    };
+  }
+
+  function updateCinematic() {
+    progress = Math.max(0, window.scrollY / window.innerHeight);
+    const alpha = [0, 1, 2, 3, 4, 5, 6, 7].map((index) => beat(index, progress));
+    const workAlpha = Math.max(...alpha.slice(2, 6));
+    const panes = [hero, document.querySelector('.intro'), work,
+      document.querySelector('.services'), document.querySelector('.contact')];
+    [alpha[0], alpha[1], workAlpha, alpha[6], alpha[7]].forEach((value, index) => {
+      setLayer(panes[index], value, 0);
+      panes[index].style.visibility = value > 0.001 ? 'visible' : 'hidden';
+    });
+    setLayer(document.querySelector('.ticker'), alpha[0], 0);
+    setLayer(document.querySelector('.hero-content'), alpha[0], -50);
+    setLayer(document.querySelector('.hero-side'), alpha[0], -30);
+    setLayer(document.querySelector('.intro .section-kicker'), alpha[1]);
+    setLayer(document.querySelector('.intro .display-heading'), smooth(0.75, 1.3, progress) * alpha[1], 55);
+    setLayer(document.querySelector('.intro-copy'), smooth(0.98, 1.45, progress) * alpha[1], 70);
+    setLayer(document.querySelector('.work .section-kicker'), workAlpha);
+    setLayer(document.querySelector('.work-heading'), alpha[2], 60);
+    images.forEach((item, index) => {
+      const value = alpha[index + 3];
+      setLayer(item.card, value, 85);
+      item.card.style.visibility = value > 0.001 ? 'visible' : 'hidden';
+    });
+    setLayer(document.querySelector('.services .section-kicker'), alpha[6]);
+    setLayer(document.querySelector('.services .display-heading'), alpha[6], 55);
+    document.querySelectorAll('.service-row').forEach((row, index) => {
+      setLayer(row, smooth(5.85 + index * 0.16, 6.2 + index * 0.16, progress) * alpha[6], 45);
+    });
+    setLayer(document.querySelector('.contact .section-kicker'), alpha[7]);
+    setLayer(document.querySelector('.contact-body'), alpha[7], 60);
+    surfaces.forEach(({ element, mesh }) => {
+      const name = element?.classList;
+      mesh.material.opacity = name?.contains('hero') ? alpha[0] :
+        name?.contains('intro') ? alpha[1] :
+        name?.contains('work') ? workAlpha :
+        name?.contains('services') ? alpha[6] :
+        name?.contains('contact') ? alpha[7] :
+        name?.contains('ticker') ? alpha[0] : 1;
+    });
+    heroOrb.visible = alpha[0] > 0.001;
+    introKnot.visible = alpha[1] > 0.001;
+    icons.forEach(({ mesh }) => { mesh.visible = alpha[6] > 0.001; });
+    contactOrb.visible = alpha[7] > 0.001;
+    images.forEach((item, index) => {
+      item.material.opacity = alpha[index + 3];
+      item.mesh.visible = !!item.texture && item.material.opacity > 0.001;
+      const travel = Math.max(-1, Math.min(1, progress - (index + 3)));
+      item.mesh.position.z = 1 + (1 - Math.abs(travel)) * 100 - Math.abs(travel) * 180;
+      item.mesh.rotation.y = -travel * 0.2 + item.targetY;
+      item.mesh.rotation.x = item.targetX;
+    });
+    camera.position.z = cameraDistance + Math.sin(progress * Math.PI) * 25;
+  }
+
   const render = (time) => {
+    if (cinematic) updateCinematic();
     if (layoutDirty) layout();
     const seconds = time * 0.001;
     heroOrb.rotation.y = seconds * 0.09 + pointerX * 0.28;
     heroOrb.rotation.x = -0.12 + pointerY * 0.2;
-    heroOrb.position.y = heroBaseY + Math.sin(seconds * 0.7) * 0.08 * heroOrb.scale.x - heroScroll * 0.25 * heroOrb.scale.x;
+    heroOrb.position.y = heroBaseY + Math.sin(seconds * 0.7) * 0.08 * heroOrb.scale.x - progress * 0.25 * heroOrb.scale.x;
     introKnot.rotation.x = seconds * 0.13;
     introKnot.rotation.y = seconds * 0.2;
     contactOrb.rotation.y = -seconds * 0.07;
@@ -252,10 +356,7 @@ async function initPageScene() {
     icons.forEach(({ mesh }, index) => { mesh.rotation.y = seconds * 0.7 + index * 0.6; });
     images.forEach((item) => {
       if (!item.texture) return;
-      const target = item.card.classList.contains('visible') ? 1 : 0;
-      item.material.opacity += (target - item.material.opacity) * 0.12;
-      item.mesh.rotation.x += (item.targetX - item.mesh.rotation.x) * 0.1;
-      item.mesh.rotation.y += (item.targetY - item.mesh.rotation.y) * 0.1;
+      if (!cinematic) item.material.opacity += (1 - item.material.opacity) * 0.12;
     });
     renderer.render(scene, camera);
   };
@@ -282,6 +383,7 @@ async function initPageScene() {
     planeGeometry.dispose();
     renderer.dispose();
     renderer.domElement.remove();
+    cinematic?.();
     document.body.classList.remove('webgl-ready');
   }
 
@@ -293,9 +395,11 @@ async function initPageScene() {
   }, { once: true });
   window.addEventListener('pagehide', dispose, { once: true });
   try {
+    cinematic = setupCinematic();
+    document.body.classList.add('webgl-ready');
+    updateCinematic();
     layout();
     renderer.render(scene, camera);
-    document.body.classList.add('webgl-ready');
     updateLoop();
   } catch (error) {
     document.body.dataset.webglError = `scene: ${error.message}`;

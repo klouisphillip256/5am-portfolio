@@ -34,3 +34,24 @@
 .webgl-ready .photo-art img{transform:none;transition:opacity .25s ease}
 .webgl-ready .photo-art.webgl-image-ready img{opacity:0}
 @media(prefers-reduced-motion:reduce){.page-webgl{display:none}}
+.cinematic-ready main{position:relative;height:900svh}
+.cinematic-anchor{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+.cinematic-ready .site-header{position:fixed;inset:0 0 auto;background:#101216ed;padding-block:.9rem;z-index:10}
+.cinematic-ready main>section{position:fixed;inset:0;z-index:3;width:100%;height:100svh;min-height:0;overflow:hidden;background:transparent;padding-top:clamp(6.5rem,10vh,8rem);padding-bottom:3rem;will-change:opacity;transition:none}
+.cinematic-ready .hero:before,.cinematic-ready .hero-grain{opacity:0}
+.cinematic-ready .hero{display:flex;align-items:end;padding-top:8rem;padding-bottom:5rem}
+.cinematic-ready .ticker{position:fixed;inset:auto 0 0;z-index:4;will-change:opacity}
+.cinematic-ready .intro-grid{align-items:center}
+.cinematic-ready .intro .section-kicker,.cinematic-ready .work .section-kicker,.cinematic-ready .services .section-kicker,.cinematic-ready .contact .section-kicker{margin-bottom:clamp(2rem,5vh,4rem)}
+.cinematic-ready .work-heading{margin-bottom:0}
+.cinematic-ready .projects{display:block}
+.cinematic-ready.webgl-ready .projects .project{position:absolute;left:var(--gutter);top:22%;width:min(53vw,650px);margin:0;will-change:opacity,transform}
+.cinematic-ready .project-art,.cinematic-ready .project-wide .project-art{height:min(54vh,530px)}
+.cinematic-ready .project-meta{margin-top:.8rem;padding-top:.75rem}
+.cinematic-ready .project-meta h3{font-size:clamp(1rem,1.5vw,1.3rem)}
+.cinematic-ready .services-grid{align-items:center;height:60vh}
+.cinematic-ready .contact{display:flex;flex-direction:column}
+.cinematic-ready .contact-body{margin:auto 0}
+.cinematic-ready .footer{position:relative}
+@media(max-width:900px){.cinematic-ready.webgl-ready .projects .project{width:min(65vw,620px)}.cinematic-ready .project-art,.cinematic-ready .project-wide .project-art{height:min(50vh,470px)}}
+@media(max-height:650px){.cinematic-ready .project-art,.cinematic-ready .project-wide .project-art{height:43vh}.cinematic-ready.webgl-ready .projects .project{top:24%}.cinematic-ready .section-kicker{margin-bottom:1.5rem}}
