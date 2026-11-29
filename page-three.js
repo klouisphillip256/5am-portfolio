@@ -249,13 +249,30 @@ async function initPageScene() {
     return t * t * (3 - 2 * t);
   };
   const beat = (index, value) =>
-    (index === 0 ? 1 : smooth(index - 0.22, index + 0.18, value)) *
-    (index === 7 ? 1 : 1 - smooth(index + 0.7, index + 1.12, value));
+    (index === 0 ? 1 : smooth(index - 0.12, index + 0.12, value)) *
+    (index === 7 ? 1 : 1 - smooth(index + 0.78, index + 1.06, value));
+  const transition = (index, value) => ({
+    enter: index === 0 ? 1 : smooth(index - 0.12, index + 0.12, value),
+    exit: index === 7 ? 0 : smooth(index + 0.78, index + 1.06, value)
+  });
   const setLayer = (element, alpha, offset = 28) => {
     if (!element) return;
     element.style.opacity = alpha.toFixed(3);
     element.style.transform = `translate3d(0, ${(1 - alpha) * offset}px, 0)`;
     element.style.pointerEvents = alpha > 0.55 ? '' : 'none';
+  };
+  const moveLayer = (element, alpha, index, motion) => {
+    if (!element) return;
+    const { enter, exit } = transition(index, progress);
+    const x = (1 - enter) * (motion.enterX || 0) + exit * (motion.exitX || 0);
+    const y = (1 - enter) * (motion.enterY || 0) + exit * (motion.exitY || 0);
+    const scale = 1 + (1 - enter) * (motion.enterScale || 0) + exit * (motion.exitScale || 0);
+    element.style.opacity = alpha.toFixed(3);
+    element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    element.style.pointerEvents = alpha > 0.55 ? '' : 'none';
+  };
+  const setMeshOpacity = (object, opacity) => {
+    object.traverse((child) => { if (child.isMesh) child.material.opacity = opacity; });
   };
   function setupCinematic() {
     const main = document.querySelector('main');
@@ -276,6 +293,7 @@ async function initPageScene() {
     if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
     return () => {
       document.body.classList.remove('cinematic-ready');
+      document.body.style.removeProperty('--wipe-x');
       markers.forEach(({ marker, section, id }) => { marker.remove(); section.id = id; });
       if (!reducedMotion.matches) document.documentElement.classList.add('motion-ready');
       document.querySelectorAll('main section, .ticker, .project, .work-heading, .section-kicker, .intro-grid, .service-row, .hero-content, .hero-side').forEach((element) => {
@@ -289,6 +307,9 @@ async function initPageScene() {
 
   function updateCinematic() {
     progress = Math.max(0, window.scrollY / window.innerHeight);
+    const wipe = [1, 2, 6, 7].find((boundary) => Math.abs(progress - boundary) < 0.23);
+    document.body.style.setProperty('--wipe-x', wipe === undefined ? '120vw' :
+      `${120 - 240 * smooth(wipe - 0.22, wipe + 0.22, progress)}vw`);
     const alpha = [0, 1, 2, 3, 4, 5, 6, 7].map((index) => beat(index, progress));
     const workAlpha = Math.max(...alpha.slice(2, 6));
     const panes = [hero, document.querySelector('.intro'), work,
@@ -298,25 +319,36 @@ async function initPageScene() {
       panes[index].style.visibility = value > 0.001 ? 'visible' : 'hidden';
     });
     setLayer(document.querySelector('.ticker'), alpha[0], 0);
-    setLayer(document.querySelector('.hero-content'), alpha[0], -50);
-    setLayer(document.querySelector('.hero-side'), alpha[0], -30);
+    moveLayer(document.querySelector('.hero-content'), alpha[0], 0,
+      { exitX: -110, exitY: -65, exitScale: 0.06 });
+    moveLayer(document.querySelector('.hero-side'), alpha[0], 0, { exitX: 60 });
     setLayer(document.querySelector('.intro .section-kicker'), alpha[1]);
-    setLayer(document.querySelector('.intro .display-heading'), smooth(0.75, 1.3, progress) * alpha[1], 55);
-    setLayer(document.querySelector('.intro-copy'), smooth(0.98, 1.45, progress) * alpha[1], 70);
+    moveLayer(document.querySelector('.intro .display-heading'),
+      smooth(0.75, 1.3, progress) * alpha[1], 1,
+      { enterX: -115, enterY: 45, enterScale: -0.08, exitX: -90, exitY: -50 });
+    moveLayer(document.querySelector('.intro-copy'),
+      smooth(0.98, 1.45, progress) * alpha[1], 1,
+      { enterX: 125, enterY: 65, exitX: 90, exitY: -35 });
     setLayer(document.querySelector('.work .section-kicker'), workAlpha);
-    setLayer(document.querySelector('.work-heading'), alpha[2], 60);
+    moveLayer(document.querySelector('.work-heading'), alpha[2], 2,
+      { enterY: 125, enterScale: -0.09, exitY: -110, exitScale: 0.06 });
     images.forEach((item, index) => {
       const value = alpha[index + 3];
-      setLayer(item.card, value, 85);
+      moveLayer(item.card, value, index + 3,
+        { enterX: 140, enterY: 60, enterScale: -0.08,
+          exitX: -145, exitY: -45, exitScale: 0.04 });
       item.card.style.visibility = value > 0.001 ? 'visible' : 'hidden';
     });
     setLayer(document.querySelector('.services .section-kicker'), alpha[6]);
-    setLayer(document.querySelector('.services .display-heading'), alpha[6], 55);
+    moveLayer(document.querySelector('.services .display-heading'), alpha[6], 6,
+      { enterX: -90, enterY: 60, exitX: -70, exitY: -40 });
     document.querySelectorAll('.service-row').forEach((row, index) => {
-      setLayer(row, smooth(5.85 + index * 0.16, 6.2 + index * 0.16, progress) * alpha[6], 45);
+      moveLayer(row, smooth(5.85 + index * 0.16, 6.2 + index * 0.16, progress) * alpha[6], 6,
+        { enterX: 110 + index * 28, exitX: 75 });
     });
     setLayer(document.querySelector('.contact .section-kicker'), alpha[7]);
-    setLayer(document.querySelector('.contact-body'), alpha[7], 60);
+    moveLayer(document.querySelector('.contact-body'), alpha[7], 7,
+      { enterX: 95, enterY: 75, enterScale: -0.07 });
     surfaces.forEach(({ element, mesh }) => {
       const name = element?.classList;
       mesh.material.opacity = name?.contains('hero') ? alpha[0] :
@@ -327,18 +359,23 @@ async function initPageScene() {
         name?.contains('ticker') ? alpha[0] : 1;
     });
     heroOrb.visible = alpha[0] > 0.001;
+    setMeshOpacity(heroOrb, alpha[0] ** 1.6);
     introKnot.visible = alpha[1] > 0.001;
+    knotMaterial.opacity = alpha[1];
     icons.forEach(({ mesh }) => { mesh.visible = alpha[6] > 0.001; });
+    iconMaterial.opacity = alpha[6];
     contactOrb.visible = alpha[7] > 0.001;
+    setMeshOpacity(contactOrb, alpha[7]);
     images.forEach((item, index) => {
       item.material.opacity = alpha[index + 3];
       item.mesh.visible = !!item.texture && item.material.opacity > 0.001;
-      const travel = Math.max(-1, Math.min(1, progress - (index + 3)));
-      item.mesh.position.z = 1 + (1 - Math.abs(travel)) * 100 - Math.abs(travel) * 180;
-      item.mesh.rotation.y = -travel * 0.2 + item.targetY;
-      item.mesh.rotation.x = item.targetX;
+      const { enter, exit } = transition(index + 3, progress);
+      item.mesh.position.z = 1 - (1 - enter) * 95 + exit * 60;
+      item.mesh.rotation.y = (1 - enter) * -0.1 + exit * 0.08 + item.targetY;
+      item.mesh.rotation.x = (1 - enter) * 0.04 + item.targetX;
     });
-    camera.position.z = cameraDistance + Math.sin(progress * Math.PI) * 25;
+    const boundary = Math.abs(progress - Math.round(progress));
+    camera.position.z = cameraDistance + (progress < 0.5 ? 0 : 1 - smooth(0.03, 0.28, boundary)) * 45;
   }
 
   const render = (time) => {
@@ -348,11 +385,14 @@ async function initPageScene() {
     heroOrb.rotation.y = seconds * 0.09 + pointerX * 0.28;
     heroOrb.rotation.x = -0.12 + pointerY * 0.2;
     heroOrb.position.y = heroBaseY + Math.sin(seconds * 0.7) * 0.08 * heroOrb.scale.x - progress * 0.25 * heroOrb.scale.x;
+    heroOrb.position.z = 10 + smooth(0.3, 1.06, progress) * 105;
     introKnot.rotation.x = seconds * 0.13;
     introKnot.rotation.y = seconds * 0.2;
+    introKnot.position.z = 5 - (1 - transition(1, progress).enter) * 180;
     contactOrb.rotation.y = -seconds * 0.07;
     contactOrb.rotation.x = 0.28;
     contactOrb.position.y = contactBaseY + Math.sin(seconds * 0.55) * 0.06 * contactOrb.scale.x;
+    contactOrb.position.z = 5 - (1 - transition(7, progress).enter) * 220;
     icons.forEach(({ mesh }, index) => { mesh.rotation.y = seconds * 0.7 + index * 0.6; });
     images.forEach((item) => {
       if (!item.texture) return;
