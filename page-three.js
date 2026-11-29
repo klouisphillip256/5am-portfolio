@@ -104,6 +104,7 @@ async function initPageScene() {
   });
   resources.push(iconGeometry, iconMaterial);
 
+  const projects = [...document.querySelectorAll('.project')];
   const images = [...document.querySelectorAll('.photo-art img')].map((image) => {
     const material = new THREE.MeshBasicMaterial({
       transparent: true, opacity: 0, depthTest: false, depthWrite: false, side: THREE.DoubleSide
@@ -216,7 +217,7 @@ async function initPageScene() {
       });
     });
   }, { rootMargin: '600px 0px' });
-  imageObserver.observe(work);
+  if (images.length) imageObserver.observe(work);
 
   const onHeroPointer = (event) => {
     const rect = hero.getBoundingClientRect();
@@ -332,12 +333,12 @@ async function initPageScene() {
     setLayer(document.querySelector('.work .section-kicker'), workAlpha);
     moveLayer(document.querySelector('.work-heading'), alpha[2], 2,
       { enterY: 125, enterScale: -0.09, exitY: -110, exitScale: 0.06 });
-    images.forEach((item, index) => {
+    projects.forEach((card, index) => {
       const value = alpha[index + 3];
-      moveLayer(item.card, value, index + 3,
+      moveLayer(card, value, index + 3,
         { enterX: 140, enterY: 60, enterScale: -0.08,
           exitX: -145, exitY: -45, exitScale: 0.04 });
-      item.card.style.visibility = value > 0.001 ? 'visible' : 'hidden';
+      card.style.visibility = value > 0.001 ? 'visible' : 'hidden';
     });
     setLayer(document.querySelector('.services .section-kicker'), alpha[6]);
     moveLayer(document.querySelector('.services .display-heading'), alpha[6], 6,
