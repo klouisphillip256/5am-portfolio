@@ -1,0 +1,15 @@
+# Media management
+
+Assets have stable IDs in `content/site.json`. Public components use IDs, not copied image paths. The current registry records source, original filename, alt text, size, approval and provisional status. Imported assets also record dimensions and a thumbnail path.
+
+The three existing WebP work images are provisional hero assignments. Two local SVGs are tracked placeholders for About photography; they are not portraits of real employees. Studio's report identifies each provisional asset and its usage. Uploads are optimized into `public/media/library/`; `dist/media/` is generated. Do not add large originals to the repository. Wider media reassignment, unused-file detection and approval controls remain pending.
+
+Client photographs and raster logos imported in Studio are stored under `public/media/clients/<stable-client-id>/photos/` and `logos/`, converted to WebP and given thumbnails. Existing media can be reused without copying the file. The registry retains media if a client or photo association is removed, so other website references stay valid. The public gallery labels provisional images. The owner-supplied external galleries were inaccessible in this milestone; no photographs were taken from them.
+
+Service photographs imported through the Capabilities editor are stored under `public/media/services/<service-slug>/`, converted to WebP with a thumbnail and added to that service's gallery. Hero and homepage images can also reference any existing registry asset. The five initial service images are lightweight labelled SVG placeholders; approved photography is still required. Changing a service slug does not move previously imported media files, because the media registry stores their stable paths.
+
+Project photographs imported through Studio are stored under `public/media/projects/<client-id>/<project-slug>/`, optimised to WebP with a thumbnail, and registered for reuse. The three existing portfolio photographs support clearly labelled draft project demonstrations. The Masheda Aquafeeds Factory Groundbreaking project uses a generic labelled placeholder and stays hidden. Project images must be reviewed for rights and factual association before approval. Changing a project slug does not move earlier imported media; existing references keep their stable paths.
+
+Vision starts with three lightweight geometric placeholders, each explicitly labelled as photography pending approval. Studio can assign an existing registry image or import a replacement scene photograph under `public/media/vision/`. Imported files are optimised to WebP with thumbnails. The official statements remain text content and are never baked into the image assets.
+
+Team starts with four geometric silhouette placeholders labelled as development profiles. They do not represent real staff. Studio portrait imports are optimised into `public/media/team/<member-id>/` with thumbnails, then assigned to that member. Approved names, roles and portraits are still needed before real profiles can replace the placeholders. Reusing an existing registry image changes only the member's media reference, without copying the file.

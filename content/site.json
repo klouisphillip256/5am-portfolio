@@ -1,0 +1,755 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "5AM Media Group",
+    "dark": "#101216",
+    "lime": "#99CA3C",
+    "white": "#FFFFFF",
+    "lightGrey": "#D9DCE1"
+  },
+  "hero": {
+    "scrollDistance": 160,
+    "transition": 0.32,
+    "scenes": [
+      {
+        "id": "building-brands",
+        "statement": "Building Brands.",
+        "mediaId": "work-portico",
+        "focalX": 50,
+        "focalY": 50
+      },
+      {
+        "id": "enabling-growth",
+        "statement": "Enabling Growth.",
+        "mediaId": "work-masheda",
+        "focalX": 50,
+        "focalY": 50
+      },
+      {
+        "id": "creating-opportunities",
+        "statement": "Creating Opportunities.",
+        "mediaId": "work-alchemist",
+        "focalX": 50,
+        "focalY": 50
+      }
+    ]
+  },
+  "media": [
+    {
+      "id": "work-portico",
+      "path": "/media/work/portico-room.webp",
+      "originalName": "portico-room.webp",
+      "category": "work",
+      "alt": "Sarovar Portico guest room with a made bed",
+      "placeholder": true,
+      "approved": false,
+      "source": "Existing repository asset; hero assignment provisional",
+      "size": 88088
+    },
+    {
+      "id": "work-masheda",
+      "path": "/media/work/masheda-launch.webp",
+      "originalName": "masheda-launch.webp",
+      "category": "work",
+      "alt": "Group at a Masheda Foods product event",
+      "placeholder": true,
+      "approved": false,
+      "source": "Existing repository asset; hero assignment provisional",
+      "size": 132082
+    },
+    {
+      "id": "work-alchemist",
+      "path": "/media/work/alchemist-cocktails.webp",
+      "originalName": "alchemist-cocktails.webp",
+      "category": "work",
+      "alt": "Cocktails at The Alchemist Kitchen and Bar",
+      "placeholder": true,
+      "approved": false,
+      "source": "Existing repository asset; hero assignment provisional",
+      "size": 72750
+    },
+    {
+      "id": "about-placeholder-collaboration",
+      "path": "/media/placeholders/about-collaboration.svg",
+      "originalName": "about-collaboration.svg",
+      "category": "about",
+      "alt": "Placeholder for a 5AM collaboration photograph",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved photography",
+      "size": 648
+    },
+    {
+      "id": "about-placeholder-leadership",
+      "path": "/media/placeholders/about-leadership.svg",
+      "originalName": "about-leadership.svg",
+      "category": "about",
+      "alt": "Placeholder for a 5AM leadership or team photograph",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved photography",
+      "size": 699
+    },
+    {
+      "id": "service-placeholder-brand-development",
+      "path": "/media/placeholders/service-brand-development.svg",
+      "originalName": "service-brand-development.svg",
+      "category": "services",
+      "alt": "Placeholder for Brand Development photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved service photography",
+      "size": 553
+    },
+    {
+      "id": "service-placeholder-digital-solutions",
+      "path": "/media/placeholders/service-digital-solutions.svg",
+      "originalName": "service-digital-solutions.svg",
+      "category": "services",
+      "alt": "Placeholder for Digital Solutions photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved service photography",
+      "size": 597
+    },
+    {
+      "id": "service-placeholder-creative-services",
+      "path": "/media/placeholders/service-creative-services.svg",
+      "originalName": "service-creative-services.svg",
+      "category": "services",
+      "alt": "Placeholder for Creative Services photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved service photography",
+      "size": 597
+    },
+    {
+      "id": "service-placeholder-business-growth",
+      "path": "/media/placeholders/service-business-growth.svg",
+      "originalName": "service-business-growth.svg",
+      "category": "services",
+      "alt": "Placeholder for Business Growth photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved service photography",
+      "size": 558
+    },
+    {
+      "id": "service-placeholder-strategic-partnerships",
+      "path": "/media/placeholders/service-strategic-partnerships.svg",
+      "originalName": "service-strategic-partnerships.svg",
+      "category": "services",
+      "alt": "Placeholder for Strategic Partnerships photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; replace with approved service photography",
+      "size": 607
+    },
+    {
+      "id": "project-placeholder-factory-groundbreaking",
+      "path": "/media/placeholders/project-factory-groundbreaking.svg",
+      "originalName": "project-factory-groundbreaking.svg",
+      "category": "projects",
+      "alt": "Placeholder for Masheda Aquafeeds factory groundbreaking photography",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved project photography pending",
+      "size": 663
+    },
+    {
+      "id": "vision-placeholder-young-people",
+      "path": "/media/placeholders/vision-young-people.svg",
+      "originalName": "vision-young-people.svg",
+      "category": "vision",
+      "alt": "Geometric placeholder for the empower young people vision scene",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved vision photography pending",
+      "size": 440
+    },
+    {
+      "id": "vision-placeholder-communities",
+      "path": "/media/placeholders/vision-communities.svg",
+      "originalName": "vision-communities.svg",
+      "category": "vision",
+      "alt": "Geometric placeholder for the grow communities vision scene",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved vision photography pending",
+      "size": 442
+    },
+    {
+      "id": "vision-placeholder-businesses",
+      "path": "/media/placeholders/vision-businesses.svg",
+      "originalName": "vision-businesses.svg",
+      "category": "vision",
+      "alt": "Geometric placeholder for the build successful businesses vision scene",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved vision photography pending",
+      "size": 451
+    },
+    {
+      "id": "team-placeholder-01",
+      "path": "/media/placeholders/team-profile-01.svg",
+      "originalName": "team-profile-01.svg",
+      "category": "team",
+      "alt": "Geometric silhouette placeholder for team profile one",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved team portrait pending",
+      "size": 463
+    },
+    {
+      "id": "team-placeholder-02",
+      "path": "/media/placeholders/team-profile-02.svg",
+      "originalName": "team-profile-02.svg",
+      "category": "team",
+      "alt": "Geometric silhouette placeholder for team profile two",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved team portrait pending",
+      "size": 463
+    },
+    {
+      "id": "team-placeholder-03",
+      "path": "/media/placeholders/team-profile-03.svg",
+      "originalName": "team-profile-03.svg",
+      "category": "team",
+      "alt": "Geometric silhouette placeholder for team profile three",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved team portrait pending",
+      "size": 466
+    },
+    {
+      "id": "team-placeholder-04",
+      "path": "/media/placeholders/team-profile-04.svg",
+      "originalName": "team-profile-04.svg",
+      "category": "team",
+      "alt": "Geometric silhouette placeholder for team profile four",
+      "placeholder": true,
+      "approved": false,
+      "source": "Local geometric placeholder; approved team portrait pending",
+      "size": 466
+    }
+  ],
+  "about": {
+    "heading": "People. Brands. Possibility.",
+    "overview": "5AM Media Group is a multidisciplinary business group operating in Uganda and Rwanda, specialising in brand development, digital solutions, creative services, business growth, and strategic partnerships.",
+    "purpose": "To create value through people, brands, relationships, and opportunities.",
+    "slideshowDuration": 6,
+    "transition": 1,
+    "slides": [
+      {
+        "id": "about-slide-1",
+        "mediaId": "about-placeholder-collaboration",
+        "role": "behind-the-scenes",
+        "focalX": 50,
+        "focalY": 50
+      },
+      {
+        "id": "about-slide-2",
+        "mediaId": "about-placeholder-leadership",
+        "role": "leadership",
+        "focalX": 50,
+        "focalY": 50
+      }
+    ]
+  },
+  "vision": {
+    "statements": [
+      "To empower young people, grow communities, and build successful businesses through meaningful opportunities.",
+      "To combine creativity, expertise, technology, and partnerships to drive business growth and create lasting impact."
+    ],
+    "heading": "Our vision.",
+    "visible": true,
+    "approved": false,
+    "scrollDistance": 240,
+    "transitionRange": 0.35,
+    "imageWidth": 680,
+    "scenes": [
+      {
+        "id": "vision-young-people",
+        "headline": "Empower young people.",
+        "supportingText": null,
+        "mediaId": "vision-placeholder-young-people",
+        "focalX": 50,
+        "focalY": 50,
+        "visible": true
+      },
+      {
+        "id": "vision-communities",
+        "headline": "Grow communities.",
+        "supportingText": null,
+        "mediaId": "vision-placeholder-communities",
+        "focalX": 50,
+        "focalY": 50,
+        "visible": true
+      },
+      {
+        "id": "vision-businesses",
+        "headline": "Build successful businesses.",
+        "supportingText": null,
+        "mediaId": "vision-placeholder-businesses",
+        "focalX": 50,
+        "focalY": 50,
+        "visible": true
+      }
+    ]
+  },
+  "clients": [
+    {
+      "id": "client-portico",
+      "slug": "bamus-sarovar-portico-kampala",
+      "name": "Bamus Sarovar Portico Kampala",
+      "description": null,
+      "logoMediaId": null,
+      "website": null,
+      "order": 0,
+      "visible": true,
+      "placeholder": false,
+      "approved": false,
+      "projectIds": [
+        "project-portico-sample"
+      ],
+      "photos": [
+        {
+          "id": "client-photo-portico",
+          "mediaId": "work-portico",
+          "showInGallery": true,
+          "focalX": 50,
+          "focalY": 50
+        }
+      ]
+    },
+    {
+      "id": "client-alchemist",
+      "slug": "the-alchemist-kitchen-and-bar",
+      "name": "The Alchemist Kitchen & Bar",
+      "description": null,
+      "logoMediaId": null,
+      "website": null,
+      "order": 1,
+      "visible": true,
+      "placeholder": false,
+      "approved": false,
+      "projectIds": [
+        "project-alchemist-sample"
+      ],
+      "photos": [
+        {
+          "id": "client-photo-alchemist",
+          "mediaId": "work-alchemist",
+          "showInGallery": true,
+          "focalX": 50,
+          "focalY": 50
+        }
+      ]
+    },
+    {
+      "id": "client-masheda-foods",
+      "slug": "masheda-foods",
+      "name": "Masheda Foods",
+      "description": null,
+      "logoMediaId": null,
+      "website": null,
+      "order": 2,
+      "visible": true,
+      "placeholder": false,
+      "approved": false,
+      "projectIds": [
+        "project-masheda-sample"
+      ],
+      "photos": [
+        {
+          "id": "client-photo-masheda",
+          "mediaId": "work-masheda",
+          "showInGallery": true,
+          "focalX": 50,
+          "focalY": 50
+        }
+      ]
+    },
+    {
+      "id": "client-masheda-aquafeeds",
+      "slug": "masheda-aquafeeds",
+      "name": "Masheda Aquafeeds",
+      "description": null,
+      "logoMediaId": null,
+      "website": null,
+      "order": 3,
+      "visible": false,
+      "placeholder": true,
+      "approved": false,
+      "projectIds": [
+        "project-factory-groundbreaking"
+      ],
+      "photos": []
+    }
+  ],
+  "clientGallery": {
+    "visible": true,
+    "rows": 2,
+    "speed": 45,
+    "direction": "left",
+    "photoWidth": 440,
+    "aspectRatio": 1.4,
+    "gap": 24,
+    "showCaptions": true,
+    "pauseOnHover": true
+  },
+  "capabilities": {
+    "transition": 0.35
+  },
+  "services": [
+    {
+      "id": "service-brand-development",
+      "slug": "brand-development",
+      "title": "Brand Development",
+      "shortDescription": "Developing distinctive brand identities and positioning that help businesses communicate their value.",
+      "detailedDescription": null,
+      "heroMediaId": "service-placeholder-brand-development",
+      "homepageMediaId": "service-placeholder-brand-development",
+      "galleryMediaIds": [],
+      "sections": [],
+      "relatedProjectIds": [],
+      "order": 0,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Brand Development | 5AM Media Group",
+        "description": "Developing distinctive brand identities and positioning that help businesses communicate their value.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "service-digital-solutions",
+      "slug": "digital-solutions",
+      "title": "Digital Solutions",
+      "shortDescription": "Connecting businesses with digital experiences and technology that support their objectives.",
+      "detailedDescription": null,
+      "heroMediaId": "service-placeholder-digital-solutions",
+      "homepageMediaId": "service-placeholder-digital-solutions",
+      "galleryMediaIds": [],
+      "sections": [],
+      "relatedProjectIds": [],
+      "order": 1,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Digital Solutions | 5AM Media Group",
+        "description": "Connecting businesses with digital experiences and technology that support their objectives.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "service-creative-services",
+      "slug": "creative-services",
+      "title": "Creative Services",
+      "shortDescription": "Bringing ideas to life through creative communication and visual storytelling.",
+      "detailedDescription": null,
+      "heroMediaId": "service-placeholder-creative-services",
+      "homepageMediaId": "service-placeholder-creative-services",
+      "galleryMediaIds": [],
+      "sections": [],
+      "relatedProjectIds": [],
+      "order": 2,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Creative Services | 5AM Media Group",
+        "description": "Bringing ideas to life through creative communication and visual storytelling.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "service-business-growth",
+      "slug": "business-growth",
+      "title": "Business Growth",
+      "shortDescription": "Supporting businesses as they identify opportunities and pursue sustainable growth.",
+      "detailedDescription": null,
+      "heroMediaId": "service-placeholder-business-growth",
+      "homepageMediaId": "service-placeholder-business-growth",
+      "galleryMediaIds": [],
+      "sections": [],
+      "relatedProjectIds": [],
+      "order": 3,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Business Growth | 5AM Media Group",
+        "description": "Supporting businesses as they identify opportunities and pursue sustainable growth.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "service-strategic-partnerships",
+      "slug": "strategic-partnerships",
+      "title": "Strategic Partnerships",
+      "shortDescription": "Building meaningful relationships that connect people, businesses and opportunities.",
+      "detailedDescription": null,
+      "heroMediaId": "service-placeholder-strategic-partnerships",
+      "homepageMediaId": "service-placeholder-strategic-partnerships",
+      "galleryMediaIds": [],
+      "sections": [],
+      "relatedProjectIds": [],
+      "order": 4,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Strategic Partnerships | 5AM Media Group",
+        "description": "Building meaningful relationships that connect people, businesses and opportunities.",
+        "socialMediaId": null
+      }
+    }
+  ],
+  "portfolio": {
+    "visible": true,
+    "foregroundScale": 1.5,
+    "photoWidth": 760,
+    "aspectRatio": 1.35,
+    "perspective": 1000,
+    "scrollDistance": 240,
+    "depthSpacing": 260,
+    "transitionRange": 0.35,
+    "fade": true,
+    "captionTransition": true
+  },
+  "projects": [
+    {
+      "id": "project-portico-sample",
+      "slug": "portico-portfolio-sample",
+      "title": "Portico portfolio sample",
+      "clientId": "client-portico",
+      "serviceIds": [],
+      "shortDescription": null,
+      "detailedDescription": null,
+      "category": null,
+      "completionDate": null,
+      "coverMediaId": "work-portico",
+      "galleryMediaIds": [],
+      "videoRefs": [],
+      "featured": true,
+      "order": 0,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Portico portfolio sample | 5AM Media Group",
+        "description": "Provisional portfolio sample using an existing Sarovar Portico guest room photograph.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "project-alchemist-sample",
+      "slug": "alchemist-portfolio-sample",
+      "title": "Alchemist portfolio sample",
+      "clientId": "client-alchemist",
+      "serviceIds": [],
+      "shortDescription": null,
+      "detailedDescription": null,
+      "category": null,
+      "completionDate": null,
+      "coverMediaId": "work-alchemist",
+      "galleryMediaIds": [],
+      "videoRefs": [],
+      "featured": true,
+      "order": 1,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Alchemist portfolio sample | 5AM Media Group",
+        "description": "Provisional portfolio sample using an existing Alchemist cocktail photograph.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "project-masheda-sample",
+      "slug": "masheda-portfolio-sample",
+      "title": "Masheda Foods portfolio sample",
+      "clientId": "client-masheda-foods",
+      "serviceIds": [],
+      "shortDescription": null,
+      "detailedDescription": null,
+      "category": null,
+      "completionDate": null,
+      "coverMediaId": "work-masheda",
+      "galleryMediaIds": [],
+      "videoRefs": [],
+      "featured": true,
+      "order": 2,
+      "visible": true,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Masheda Foods portfolio sample | 5AM Media Group",
+        "description": "Provisional portfolio sample using an existing Masheda Foods event photograph.",
+        "socialMediaId": null
+      }
+    },
+    {
+      "id": "project-factory-groundbreaking",
+      "slug": "factory-groundbreaking",
+      "title": "Factory Groundbreaking",
+      "clientId": "client-masheda-aquafeeds",
+      "serviceIds": [],
+      "shortDescription": null,
+      "detailedDescription": null,
+      "category": null,
+      "completionDate": null,
+      "coverMediaId": "project-placeholder-factory-groundbreaking",
+      "galleryMediaIds": [],
+      "videoRefs": [],
+      "featured": false,
+      "order": 3,
+      "visible": false,
+      "approved": false,
+      "motion": {
+        "focalX": 50,
+        "focalY": 50
+      },
+      "seo": {
+        "title": "Factory Groundbreaking | 5AM Media Group",
+        "description": "Masheda Aquafeeds factory groundbreaking project. Content and photography pending approval.",
+        "socialMediaId": null
+      }
+    }
+  ],
+  "work": [
+    {
+      "id": "portico",
+      "name": "Bamus Sarovar Portico Kampala",
+      "description": "Social · Campaign posters · Hotel tour series",
+      "mediaId": "work-portico"
+    },
+    {
+      "id": "alchemist",
+      "name": "The Alchemist Kitchen & Bar",
+      "description": "Event coverage · Photography",
+      "mediaId": "work-alchemist"
+    },
+    {
+      "id": "masheda",
+      "name": "Masheda Foods",
+      "description": "Social management · Content",
+      "mediaId": "work-masheda"
+    }
+  ],
+  "teamCarousel": {
+    "speed": 28,
+    "direction": "left",
+    "portraitWidth": 340,
+    "aspectRatio": 0.8,
+    "gap": 32,
+    "leadershipFirst": true,
+    "pauseOnHover": true,
+    "visible": true
+  },
+  "teamMembers": [
+    {
+      "id": "team-placeholder-01",
+      "name": "Team profile pending 01",
+      "role": "Role pending",
+      "department": null,
+      "biography": null,
+      "portraitMediaId": "team-placeholder-01",
+      "focalX": 50,
+      "focalY": 50,
+      "professionalLinks": [],
+      "leadership": false,
+      "order": 0,
+      "visible": true,
+      "approved": false,
+      "placeholder": true
+    },
+    {
+      "id": "team-placeholder-02",
+      "name": "Team profile pending 02",
+      "role": "Role pending",
+      "department": null,
+      "biography": null,
+      "portraitMediaId": "team-placeholder-02",
+      "focalX": 50,
+      "focalY": 50,
+      "professionalLinks": [],
+      "leadership": false,
+      "order": 1,
+      "visible": true,
+      "approved": false,
+      "placeholder": true
+    },
+    {
+      "id": "team-placeholder-03",
+      "name": "Team profile pending 03",
+      "role": "Role pending",
+      "department": null,
+      "biography": null,
+      "portraitMediaId": "team-placeholder-03",
+      "focalX": 50,
+      "focalY": 50,
+      "professionalLinks": [],
+      "leadership": false,
+      "order": 2,
+      "visible": true,
+      "approved": false,
+      "placeholder": true
+    },
+    {
+      "id": "team-placeholder-04",
+      "name": "Team profile pending 04",
+      "role": "Role pending",
+      "department": null,
+      "biography": null,
+      "portraitMediaId": "team-placeholder-04",
+      "focalX": 50,
+      "focalY": 50,
+      "professionalLinks": [],
+      "leadership": false,
+      "order": 3,
+      "visible": true,
+      "approved": false,
+      "placeholder": true
+    }
+  ],
+  "contact": {
+    "email": null,
+    "note": "Contact address awaiting verification"
+  },
+  "seo": {
+    "title": "5AM Media Group — Ideas rise here",
+    "description": "5AM Media Group — creative direction, content, and digital experiences for ideas ready to rise.",
+    "canonical": null,
+    "siteUrl": null
+  }
+}
