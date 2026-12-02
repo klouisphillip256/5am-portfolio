@@ -23,8 +23,10 @@ if (journey && !reduced.matches && window.matchMedia('(min-width: 601px)').match
     const active = Math.min(2, Math.floor(progress + 0.5));
     scenes.forEach((scene, index) => {
       const opacity = Math.max(0, 1 - Math.abs(progress - index));
+      const copyOpacity = Math.max(0, Math.min(1, (0.5 - Math.abs(progress - index)) * 4));
       scene.style.opacity = opacity.toFixed(3);
       scene.style.transform = `scale(${(1.05 - opacity * 0.05).toFixed(3)})`;
+      scene.querySelector('.hero-copy').style.opacity = copyOpacity.toFixed(3);
       scene.classList.toggle('is-active', index === active);
       scene.setAttribute('aria-hidden', String(index !== active));
     });

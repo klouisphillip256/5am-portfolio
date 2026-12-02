@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02
+
+- Separated hero text fades from image crossfades so adjacent statements never appear together during desktop scrolling; reverse scrolling keeps the same timing.
+
 ## 2026-12-01
 
 - Added five brand-guideline capability categories to the homepage with accessible selection, responsive images and reduced-motion support.

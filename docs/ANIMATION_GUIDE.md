@@ -1,6 +1,6 @@
 # Animation guide
 
-The hero is a sticky viewport within a configurable scroll distance. `website/hero.js` maps native scroll progress to opacity and scale for three photographic scenes. Scrolling backwards uses the same calculation, so the sequence reverses. Focal points, scroll distance and transition duration come from validated content.
+The hero is a sticky viewport within a configurable scroll distance. `website/hero.js` maps native scroll progress to opacity and scale for three photographic scenes. Images crossfade, while each scene's text fades out before the next scene's text fades in; at the midpoint both text blocks are hidden to prevent overlapping words. Scrolling backwards uses the same calculation, so the sequence reverses. Focal points, scroll distance and image transition duration come from validated content. Text fade timing is currently fixed in the website script and has no separate Studio control.
 
 On screens 600 px wide or less and when reduced motion is requested, all scenes appear in normal document flow. Navigation remains fixed. The previous Three.js scene is retained as source reference but is not included in the new build.
 

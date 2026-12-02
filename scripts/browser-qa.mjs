@@ -48,8 +48,16 @@ try {
   await send('Page.enable'); await send('Runtime.enable'); await wait(500);
   await evaluate("document.documentElement.style.scrollBehavior='auto'");
   const opacity = () => evaluate("[...document.querySelectorAll('.hero-scene')].map(e=>Number(getComputedStyle(e).opacity))");
+  const heroCopyOpacity = () => evaluate("[...document.querySelectorAll('.hero-copy')].map(e=>Number(getComputedStyle(e).opacity))");
   await evaluate('window.scrollTo(0,0)'); await wait(200);
   const start = await opacity(); assert.ok(start[0] > .95 && start[2] < .05);
+  for (const fraction of [.1875, .25, .3125, .6875, .75, .8125, .25]) {
+    await evaluate(`window.scrollTo(0,(document.querySelector('.hero-journey').offsetHeight-innerHeight)*${fraction})`);
+    await wait(100);
+    const copies = await heroCopyOpacity();
+    assert.ok(copies.filter((value) => value > .01).length <= 1, JSON.stringify({ fraction, copies }));
+    if (fraction === .25 || fraction === .75) assert.ok(copies.every((value) => value < .01), JSON.stringify({ fraction, copies }));
+  }
   await evaluate("window.scrollTo(0,document.querySelector('.hero-journey').offsetHeight-innerHeight)"); await wait(650);
   const end = await opacity(); assert.ok(end[2] > .95 && end[0] < .05);
   await evaluate('window.scrollTo(0,0)'); await wait(650);
