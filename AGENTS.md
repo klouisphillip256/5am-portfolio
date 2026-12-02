@@ -1,0 +1,22 @@
+# Project Rules
+
+- Preserve the existing Node.js static website and local Studio architecture.
+- Use the existing shared JSON content, validation and media infrastructure.
+- Build public website features and their corresponding Studio editors together.
+- Studio changes must persist to actual repository files.
+- Studio must remain local-only.
+- Use Outfit for headings and Jost for supporting text.
+- Brand colours: #101216, #99CA3C, #FFFFFF and provisional #D9DCE1.
+- Preserve official company statements.
+- Never invent company information, client identities or employee details.
+- Use existing authorised media or clearly labelled placeholders.
+- Never generate AI images.
+- Do not introduce dependencies or frameworks without approval.
+- Keep changes scoped to the requested task.
+- Preserve existing working functionality.
+- Maintain accessibility, responsiveness and reduced-motion support.
+- Run relevant existing tests after implementation.
+- Maintain implementation documentation and changelog.
+- Never fabricate test results.
+- Never push, deploy, reset or merge without explicit approval.
+- Keep responses concise to conserve usage.

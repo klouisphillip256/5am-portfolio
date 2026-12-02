@@ -3,6 +3,7 @@
 ## 2026-12-02
 
 - Separated hero text fades from image crossfades so adjacent statements never appear together during desktop scrolling; reverse scrolling keeps the same timing.
+- Checkpointed in-progress Contact and footer content, validation, public markup and a local save endpoint. Contact editor, styling, detail-page footer integration and verified contact details remain incomplete; this is not ready for deployment.
 
 ## 2026-12-01
 

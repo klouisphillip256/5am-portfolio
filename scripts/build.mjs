@@ -42,7 +42,7 @@ ${renderCapabilities(site, mediaById)}
 ${renderPortfolio(site, mediaById)}
 ${renderVision(site, mediaById)}
 ${renderTeam(site, mediaById)}
-<section class="contact section" id="contact"><div class="section-label">GET IN TOUCH</div><h2>Let's make something matter.</h2>${site.contact.email ? `<a class="contact-link" href="mailto:${e(site.contact.email)}">Start a conversation</a>` : `<p>Contact details will be published when verified.</p>`}</section></main>${siteFooter(true)}</body></html>`;
+<section class="contact-cta section" id="contact"><div class="section-label">${e(site.contact.ctaLabel)}</div><h2>${e(site.contact.ctaHeading)}</h2><p>${e(site.contact.ctaSupportingText)}</p></section></main>${siteFooter(site, true)}</body></html>`;
 await mkdir(out, { recursive: true });
 const libraryOut = resolve(out, 'media/library');
 const currentLibraryFiles = new Set(site.media.flatMap((m) => [m.path, m.thumbnail].filter(Boolean).filter((path) => path.startsWith('/media/library/')).map((path) => path.split('/').pop())));

@@ -743,8 +743,28 @@
     }
   ],
   "contact": {
-    "email": null,
-    "note": "Contact address awaiting verification"
+    "ctaVisible": true,
+    "ctaLabel": "Let's connect",
+    "ctaHeading": "Let's create value together.",
+    "ctaSupportingText": "People. Brands. Relationships. Opportunities.",
+    "verified": false,
+    "emails": [],
+    "phones": [],
+    "locations": [
+      { "name": "Uganda", "address": null, "visible": true },
+      { "name": "Rwanda", "address": null, "visible": true }
+    ],
+    "socialLinks": [],
+    "footerNavigation": [
+      { "group": "Explore", "links": [
+        { "label": "About", "href": "#about", "visible": true },
+        { "label": "Capabilities", "href": "#capabilities", "visible": true },
+        { "label": "Our work", "href": "#work", "visible": true },
+        { "label": "Vision", "href": "#vision", "visible": true },
+        { "label": "Team", "href": "#team", "visible": true }
+      ]},
+      { "group": "Services", "links": [] }
+    ]
   },
   "seo": {
     "title": "5AM Media Group — Ideas rise here",

@@ -28,10 +28,12 @@
 | 06 | Selected Projects portfolio, detail pages and Studio editor | Implemented; project content and photography approval pending |
 | 07 | Vision editorial scroll scenes and Studio editor | Implemented; scene photography approval pending |
 | 08 | Team carousel and Studio editor | Implemented; real team information and portraits pending |
-| 09 | Contact and its editor | Planned |
+| 09 | Contact and its editor | Partial checkpoint; not ready for deployment |
 | 10â€“12 | SEO/performance, publishing, reports/handover | Planned |
 
-No deployment, push or destructive repository operation is authorized.
+No deployment, merge or destructive repository operation is authorized. The owner authorized pushing this feature-branch checkpoint on 2026-12-02.
+
+Phase 09 has an in-progress Contact/footer content model, validation, public markup and local save endpoint. There is no Contact Studio editor yet, the new footer and CTA lack component styling, detail pages do not render the footer, and contact details remain unverified. These gaps must be resolved before considering Phase 09 complete or publishing it.
 
 ## Phase 04 media status
 

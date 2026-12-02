@@ -189,6 +189,13 @@ http.createServer(async (req, res) => {
       catch (error) { await writeSite(original); throw error; }
       return send(res, 200, { ok: true });
     }
+    if (url.pathname === '/api/contact' && req.method === 'PUT') {
+      const input = await body(req); const original = await readSite(); const site = structuredClone(original);
+      site.contact = input.contact;
+      try { await writeSite(site); await build(); }
+      catch (error) { await writeSite(original); throw error; }
+      return send(res, 200, { ok: true });
+    }
     if (url.pathname === '/api/media' && req.method === 'POST') {
       const input = await body(req);
       if (typeof input.name !== 'string' || input.name.length > 150 || typeof input.base64 !== 'string') throw new Error('Invalid upload');
